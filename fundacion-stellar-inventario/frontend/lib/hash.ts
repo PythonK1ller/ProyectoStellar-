@@ -35,7 +35,6 @@ export async function calcularHuellaReciboHex(payload: ReciboDonacionPayload): P
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-
 export function hexToBytes32(hex: string): Uint8Array {
   if (hex.length !== 64) {
     throw new Error("El hash SHA-256 debe tener 64 caracteres hexadecimales (32 bytes)");
