@@ -1,0 +1,14 @@
+# Dependencias y builds Node/Next.js
+node_modules/
+.next/
+out/
+dist/
+
+# Builds de Rust y Soroban
+target/
+**/*.rs.bk
+
+# Variables de entorno y llaves privadas
+.env
+.env.local
+*.secret
