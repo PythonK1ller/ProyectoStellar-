@@ -228,7 +228,7 @@ export function InventoryApp() {
       </header>
 
       <main id="inicio" className="mx-auto max-w-[1440px] px-6 pb-16 pt-10 md:px-12 md:pt-14">
-        <section className="mb-10 flex flex-col justify-between gap-6 border-b border-border/70 pb-8 lg:flex-row lg:items-end">
+        <section className="no-print mb-10 flex flex-col justify-between gap-6 border-b border-border/70 pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow">Centro de donaciones <span className="eyebrow-dot" /></p>
             <h1 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] text-[#1C2622] sm:text-4xl md:text-[44px] md:leading-[1.08]">
@@ -609,7 +609,8 @@ export function InventoryApp() {
                     <div className="mt-5 flex items-start gap-3 rounded-2xl bg-[#F1F3EB] p-4">
                       <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#24483D]" />
                       <p className="text-xs leading-5 text-[#5E6A64]">
-                        El código QR enlaza a <span className="break-all font-mono text-[#1C2622]">{receipt.verifyUrl}</span> para consultar y contrastar la huella.
+                        El código QR enlaza a <span className="mt-1 block break-all font-mono text-[#1C2622]">{receipt.verifyUrl}</span>
+                        <span className="mt-1.5 block">para consultar y contrastar la huella.</span>
                       </p>
                     </div>
 
@@ -629,18 +630,21 @@ export function InventoryApp() {
                       <div className="qr-frame mt-6">
                         <QRCodeSVG value={receipt.verifyUrl} size={180} level="H" includeMargin />
                       </div>
-                      <p className="mt-5 text-sm font-semibold text-[#1C2622]">Escanea para verificar</p>
-                      <p className="mt-2 font-mono text-xs leading-5 text-[#5E6A64]">
-                        {receipt.code} · {resumirHuellaHex(receipt.hash)}
-                      </p>
-                      <div className="mt-5 w-full rounded-2xl bg-[#F6F5F0] px-4 py-3.5 text-left">
-                        <p className="flex items-center gap-2 text-xs font-medium text-[#1C2622]">
-                          <BadgeCheck aria-hidden="true" className="size-4 text-[#24483D]" />Huella lista para Soroban Testnet
-                        </p>
-                        <p className="mt-1 pl-6 text-[11px] text-[#5E6A64]">
-                          Categoría principal: {receipt.category}
-                        </p>
-                      </div>
+                      <p className="mt-6 text-sm font-semibold text-[#1C2622]">Escanea para verificar</p>
+<div className="mt-3 flex flex-col gap-1 font-mono text-xs text-[#5E6A64]">
+  <span className="font-medium text-[#1C2622]">{receipt.code}</span>
+  <span>{resumirHuellaHex(receipt.hash)}</span>
+</div>
+<div className="mt-6 w-full border-t border-border/80 pt-5 text-left">
+  <div className="rounded-2xl bg-[#F6F5F0] px-4 py-3.5">
+    <p className="flex items-center gap-2 text-xs font-medium text-[#1C2622]">
+      <BadgeCheck aria-hidden="true" className="size-4 shrink-0 text-[#24483D]" />Huella lista para Soroban Testnet
+    </p>
+    <p className="mt-1.5 pl-6 text-[11px] text-[#5E6A64]">
+      Categoría principal: {receipt.category}
+    </p>
+  </div>
+</div>
                     </CardContent>
                   </Card>
 
@@ -653,7 +657,7 @@ export function InventoryApp() {
           </TabsContent>
         </Tabs>
 
-        <footer className="mt-14 flex flex-col justify-between gap-2 border-t border-border/80 pt-6 text-xs text-[#5E6A64] sm:flex-row">
+        <footer className="no-print mt-14 flex flex-col justify-between gap-2 border-t border-border/80 pt-6 text-xs text-[#5E6A64] sm:flex-row">
           <span>Semillas de Amor · Gestión de donaciones</span>
           <span>Un inventario claro, una ayuda que llega más lejos.</span>
         </footer>
@@ -678,4 +682,7 @@ function MetricCard({ label, value, detail, icon: Icon, tone }: { label: string;
     </Card>
   )
 }
+
+
+
 

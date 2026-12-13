@@ -408,6 +408,11 @@
 }
 
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .site-header,
   .tab-trigger,
   [role="tablist"],
@@ -416,12 +421,33 @@
     display: none !important;
   }
 
+  main {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+
   body {
     background: #FFFFFF !important;
+    font-size: 11px;
   }
 
   .receipt-layout {
     grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+
+  .receipt-paper .p-6,
+  .receipt-paper .md\:p-10 {
+    padding: 0.75rem 1rem !important;
+  }
+
+  .receipt-paper .py-6 {
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+
+  .receipt-paper .mt-6,
+  .receipt-paper .mt-5 {
+    margin-top: 0.5rem !important;
   }
 }
-
