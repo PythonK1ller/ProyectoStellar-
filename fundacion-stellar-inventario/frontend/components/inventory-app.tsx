@@ -210,16 +210,16 @@ export function InventoryApp() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="site-header">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10">
-          <a href="#inicio" className="flex items-center gap-3" aria-label="Semillas de Amor, inicio">
-            <span className="brand-mark"><Leaf aria-hidden="true" /></span>
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-12">
+          <a href="#inicio" className="group flex items-center gap-3.5" aria-label="Semillas de Amor, inicio">
+            <span className="brand-mark group-hover:scale-[1.03]"><Leaf aria-hidden="true" className="size-4" /></span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-semibold tracking-tight">Semillas de Amor</span>
-              <span className="mt-1 block text-[11px] tracking-[.13em] text-muted-foreground">GESTIÓN SOLIDARIA</span>
+              <span className="block text-[15px] font-semibold tracking-tight text-[#1C2622]">Semillas de Amor</span>
+              <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5E6A64]">Gestión solidaria</span>
             </span>
           </a>
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-muted-foreground sm:block">
+          <div className="flex items-center gap-3.5">
+            <span className="hidden text-xs text-[#5E6A64] sm:block">
               {new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}
             </span>
             <span className="avatar-mark" aria-label="Perfil de voluntaria">LM</span>
@@ -227,49 +227,51 @@ export function InventoryApp() {
         </div>
       </header>
 
-      <main id="inicio" className="mx-auto max-w-[1440px] px-5 pb-14 pt-8 md:px-10 md:pt-12">
-        <section className="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div>
-            <p className="eyebrow">CENTRO DE DONACIONES <span className="eyebrow-dot" /></p>
-            <h1 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-[-.045em] md:text-[40px]">
-              Cada aporte encuentra<br className="hidden sm:block" /> su lugar.
+      <main id="inicio" className="mx-auto max-w-[1440px] px-6 pb-16 pt-10 md:px-12 md:pt-14">
+        <section className="mb-10 flex flex-col justify-between gap-6 border-b border-border/70 pb-8 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Centro de donaciones <span className="eyebrow-dot" /></p>
+            <h1 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] text-[#1C2622] sm:text-4xl md:text-[44px] md:leading-[1.08]">
+              Cada aporte encuentra su lugar.
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-              Organiza los recursos que hacen posible acompañar a más familias.
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#5E6A64] md:text-[15px]">
+              Organiza con claridad las donaciones en especie, el seguimiento por categoría y los comprobantes verificables que acompañan a más familias.
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-full bg-card px-4 py-2.5 text-xs text-muted-foreground ring-1 ring-border">
+          <div className="inline-flex w-fit items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-xs font-medium text-[#5E6A64] shadow-2xs ring-1 ring-border">
             <span className="status-dot" /> Centro comunitario · Bogotá
           </div>
         </section>
 
-        <Tabs value={activeTab} onValueChange={(value) => setActiveTab(String(value))} className="flex flex-col gap-6">
-          <TabsList variant="line" className="w-full justify-start gap-2 overflow-x-auto border-b border-border pb-2">
-            <TabsTrigger value="inventory" className="tab-trigger"><Boxes aria-hidden="true" />Inventario actual</TabsTrigger>
-            <TabsTrigger value="donation" className="tab-trigger"><HeartHandshake aria-hidden="true" />Nueva donación</TabsTrigger>
-            <TabsTrigger value="receipt" className="tab-trigger"><BadgeCheck aria-hidden="true" />Comprobante y QR</TabsTrigger>
+        <Tabs value={activeTab} onValueChange={(value) => setActiveTab(String(value))} className="flex flex-col gap-8">
+          <TabsList variant="line" className="w-full justify-start gap-2 overflow-x-auto border-b border-border/80 pb-2.5">
+            <TabsTrigger value="inventory" className="tab-trigger"><Boxes aria-hidden="true" className="size-4" />Inventario actual</TabsTrigger>
+            <TabsTrigger value="donation" className="tab-trigger"><HeartHandshake aria-hidden="true" className="size-4" />Nueva donación</TabsTrigger>
+            <TabsTrigger value="receipt" className="tab-trigger"><BadgeCheck aria-hidden="true" className="size-4" />Comprobante y QR</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="inventory" className="flex flex-col gap-7">
-            <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Resumen del inventario">
+          <TabsContent value="inventory" className="flex flex-col gap-8">
+            <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Resumen del inventario">
               <MetricCard label="Artículos disponibles" value={formatNumber(totalItems)} detail="en todas las categorías" icon={Boxes} tone="sage" />
               <MetricCard label="Categorías activas" value="04" detail="con existencias registradas" icon={PackageCheck} tone="gold" />
               <MetricCard label="Stock por reponer" value={String(lowStock).padStart(2, '0')} detail="productos bajo el mínimo" icon={TrendingUp} tone="rose" />
               <MetricCard label="Aportes recibidos" value="128" detail="durante este mes" icon={HeartHandshake} tone="blue" />
             </section>
 
-            <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_310px]">
-              <Card className="overflow-hidden rounded-2xl border-0 bg-card shadow-sm ring-1 ring-border">
-                <div className="flex flex-col gap-4 border-b border-border px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
+            <section className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
+              <Card className="overflow-hidden rounded-3xl border-0 bg-white shadow-xs ring-1 ring-border/80">
+                <div className="flex flex-col gap-4 border-b border-border/80 px-6 py-6 md:flex-row md:items-center md:justify-between md:px-8">
                   <div>
-                    <h2 className="text-base font-semibold tracking-tight">Existencias actuales</h2>
-                    <p className="mt-1 text-xs text-muted-foreground">Revisa y actualiza los artículos de Semillas de Amor.</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5E6A64]">Catálogo solidario</p>
+                    <h2 className="mt-1.5 text-lg font-semibold tracking-tight text-[#1C2622]">Existencias actuales</h2>
+                    <p className="mt-1 text-xs leading-5 text-[#5E6A64]">Revisa y actualiza los artículos disponibles de Semillas de Amor.</p>
                   </div>
                   <Button onClick={() => setActiveTab('donation')} className="action-primary">
                     <Plus data-icon="inline-start" />Registrar donación
                   </Button>
                 </div>
-                <div className="flex flex-col gap-3 px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+
+                <div className="flex flex-col gap-3.5 border-b border-border/60 bg-[#FAF9F5]/60 px-6 py-4 md:flex-row md:items-center md:justify-between md:px-8">
                   <label className="search-box">
                     <Search aria-hidden="true" />
                     <span className="sr-only">Buscar producto</span>
@@ -286,6 +288,7 @@ export function InventoryApp() {
                     <ChevronDown aria-hidden="true" />
                   </label>
                 </div>
+
                 <div className="overflow-x-auto">
                   <table className="inventory-table w-full text-left">
                     <thead>
@@ -294,7 +297,7 @@ export function InventoryApp() {
                         <th>Categoría</th>
                         <th>Disponibles</th>
                         <th>Estado</th>
-                        <th><span className="sr-only">Acciones</span></th>
+                        <th className="text-right"><span className="sr-only">Acciones</span></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -305,17 +308,24 @@ export function InventoryApp() {
                           <tr key={product.id}>
                             <td>
                               <span className="product-cell">
-                                <span className={`product-icon ${categoryTone[product.category]}`}><Icon aria-hidden="true" /></span>
+                                <span className={`product-icon ${categoryTone[product.category]}`}><Icon aria-hidden="true" className="size-4" /></span>
                                 <span>
-                                  <span className="block font-medium text-foreground">{product.name}</span>
-                                  <span className="mt-1 block text-xs text-muted-foreground">Mínimo: {product.minimum} {product.unit}</span>
+                                  <span className="block font-medium text-[#1C2622]">{product.name}</span>
+                                  <span className="mt-1 block text-xs text-[#5E6A64]">Mínimo: {product.minimum} {product.unit}</span>
                                 </span>
                               </span>
                             </td>
                             <td><Badge variant="secondary" className="category-badge">{product.category}</Badge></td>
-                            <td><span className="font-semibold">{formatNumber(product.quantity)}</span><span className="ml-1 text-xs text-muted-foreground">{product.unit}</span></td>
-                            <td><span className={`stock-state ${low ? 'stock-low' : 'stock-ok'}`}><span />{low ? 'Por reponer' : 'Disponible'}</span></td>
                             <td>
+                              <span className="font-semibold text-[#1C2622]">{formatNumber(product.quantity)}</span>
+                              <span className="ml-1.5 text-xs text-[#5E6A64]">{product.unit}</span>
+                            </td>
+                            <td>
+                              <span className={`stock-state ${low ? 'stock-low' : 'stock-ok'}`}>
+                                <span />{low ? 'Por reponer' : 'Disponible'}
+                              </span>
+                            </td>
+                            <td className="text-right">
                               <Button variant="ghost" size="sm" className="exit-button" onClick={() => registerExit(product)}>
                                 <ArrowDownToLine data-icon="inline-start" />Registrar salida
                               </Button>
@@ -324,48 +334,58 @@ export function InventoryApp() {
                         )
                       })}
                       {filteredProducts.length === 0 && (
-                        <tr><td colSpan={5} className="py-12 text-center text-sm text-muted-foreground">No encontramos artículos con esos filtros.</td></tr>
+                        <tr><td colSpan={5} className="py-14 text-center text-sm text-[#5E6A64]">No encontramos artículos con esos filtros.</td></tr>
                       )}
                     </tbody>
                   </table>
                 </div>
-                <div className="flex items-center justify-between border-t border-border px-6 py-4 text-xs text-muted-foreground">
+
+                <div className="flex items-center justify-between bg-[#FAF9F5]/60 px-6 py-4 text-xs text-[#5E6A64] md:px-8">
                   <span>Mostrando {filteredProducts.length} artículos</span>
                   <span>Actualizado hace unos minutos</span>
                 </div>
               </Card>
 
-              <aside className="flex flex-col gap-4">
-                <Card className="rounded-2xl border-0 bg-[#24483D] text-white shadow-sm">
-                  <CardContent className="p-5">
+              <aside className="flex flex-col gap-5">
+                <Card className="rounded-3xl border-0 bg-[#24483D] text-white shadow-xs">
+                  <CardContent className="p-6">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-white/70">EN TU INVENTARIO</span>
-                      <span className="rounded-full bg-white/10 p-2"><Sparkles aria-hidden="true" /></span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">En tu inventario</span>
+                      <span className="rounded-full bg-white/10 p-2"><Sparkles aria-hidden="true" className="size-4" /></span>
                     </div>
-                    <p className="mt-5 text-4xl font-semibold tracking-tight">{formatNumber(totalItems)}</p>
-                    <p className="mt-1 text-sm text-white/75">artículos listos para compartir</p>
-                    <div className="mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-white/75">
-                      <TrendingUp aria-hidden="true" /> Tu comunidad sigue sumando
+                    <p className="mt-6 text-4xl font-semibold tracking-tight">{formatNumber(totalItems)}</p>
+                    <p className="mt-1.5 text-sm text-white/80">artículos listos para compartir</p>
+                    <div className="mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-white/80">
+                      <TrendingUp aria-hidden="true" className="size-4" /> Tu comunidad sigue sumando
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-2xl border-0 bg-card shadow-sm ring-1 ring-border">
-                  <CardContent className="p-5">
+                <Card className="rounded-3xl border-0 bg-white shadow-xs ring-1 ring-border/80">
+                  <CardContent className="p-6">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-semibold">Por categoría</h3>
-                      <Button variant="ghost" size="icon-sm" aria-label="Ver categorías"><ArrowUpRight aria-hidden="true" /></Button>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5E6A64]">Distribución</p>
+                        <h3 className="mt-1 text-sm font-semibold text-[#1C2622]">Por categoría</h3>
+                      </div>
+                      <Button variant="ghost" size="icon-sm" aria-label="Ver categorías"><ArrowUpRight aria-hidden="true" className="size-4" /></Button>
                     </div>
-                    <div className="mt-4 flex flex-col gap-4">
+                    <div className="mt-5 flex flex-col gap-4">
                       {categorySummary.map(({ category, quantity }) => {
                         const Icon = categoryIcon[category]
+                        const ratio = totalItems > 0 ? Math.min(100, Math.round((quantity / totalItems) * 100)) : 0
                         return (
-                          <div key={category} className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                              <span className={`mini-icon ${categoryTone[category]}`}><Icon aria-hidden="true" /></span>
-                              <span className="text-xs font-medium">{category}</span>
+                          <div key={category} className="flex flex-col gap-2">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3">
+                                <span className={`mini-icon ${categoryTone[category]}`}><Icon aria-hidden="true" className="size-3.5" /></span>
+                                <span className="text-xs font-medium text-[#1C2622]">{category}</span>
+                              </div>
+                              <span className="text-sm font-semibold text-[#1C2622]">{formatNumber(quantity)}</span>
                             </div>
-                            <span className="text-sm font-semibold">{formatNumber(quantity)}</span>
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F3EB]">
+                              <div className="h-full rounded-full bg-[#24483D]/75" style={{ width: `${ratio}%` }} />
+                            </div>
                           </div>
                         )
                       })}
@@ -373,61 +393,65 @@ export function InventoryApp() {
                   </CardContent>
                 </Card>
 
-                <div className="flex items-start gap-3 rounded-2xl bg-[#F1F3EB] p-4">
-                  <ShieldCheck aria-hidden="true" className="mt-0.5 text-primary" />
-                  <p className="text-xs leading-5 text-muted-foreground">Cada movimiento queda registrado para que tu equipo pueda hacer seguimiento.</p>
+                <div className="flex items-start gap-3.5 rounded-3xl bg-[#F1F3EB] p-5 ring-1 ring-border/70">
+                  <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#24483D]" />
+                  <p className="text-xs leading-5 text-[#5E6A64]">Cada movimiento queda registrado para que tu equipo pueda hacer seguimiento transparente.</p>
                 </div>
               </aside>
             </section>
           </TabsContent>
 
-          <TabsContent value="donation" className="flex flex-col gap-6">
-            <div className="max-w-3xl">
-              <h2 className="text-xl font-semibold tracking-tight">Registrar una nueva donación</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Un gesto sencillo, un impacto que sigue creciendo.</p>
+          <TabsContent value="donation" className="flex flex-col gap-7">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Registro de entradas <span className="eyebrow-dot" /></p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1C2622]">Registrar una nueva donación</h2>
+              <p className="mt-1.5 text-sm leading-6 text-[#5E6A64]">Un gesto sencillo, un impacto que sigue creciendo con trazabilidad verificable.</p>
             </div>
-            <form onSubmit={registerDonation} className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-              <div className="flex flex-col gap-5">
-                <Card className="rounded-2xl border-0 bg-card shadow-sm ring-1 ring-border">
-                  <div className="border-b border-border px-6 py-5">
-                    <p className="text-xs font-semibold tracking-[.12em] text-muted-foreground">01 <span className="ml-2 tracking-normal">Quién realiza el aporte</span></p>
+
+            <form onSubmit={registerDonation} className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_350px]">
+              <div className="flex flex-col gap-6">
+                <Card className="rounded-3xl border-0 bg-white shadow-xs ring-1 ring-border/80">
+                  <div className="border-b border-border/80 px-6 py-5 md:px-8">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5E6A64]">01 · Quién realiza el aporte</p>
                   </div>
-                  <CardContent className="p-6">
+                  <CardContent className="p-6 md:p-8">
                     <label className="field-label" htmlFor="donor-name">
-                      Nombre del donante <span className="font-normal text-muted-foreground">(opcional)</span>
+                      Nombre del donante <span className="font-normal normal-case tracking-normal text-[#5E6A64]">(opcional)</span>
                     </label>
-                    <Input id="donor-name" className="mt-2 h-11 rounded-xl" value={donor} disabled={anonymous} onChange={(event) => setDonor(event.target.value)} placeholder="Ej. María Fernanda López" />
-                    <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm">
-                      <input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} className="size-4 accent-[#24483D]" />
+                    <Input id="donor-name" className="mt-2.5 h-11 rounded-xl bg-[#FAF9F5] focus:bg-white" value={donor} disabled={anonymous} onChange={(event) => setDonor(event.target.value)} placeholder="Ej. María Fernanda López" />
+                    <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm text-[#1C2622]">
+                      <input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} className="size-4 rounded accent-[#24483D]" />
                       Registrar como donante anónimo
                     </label>
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-2xl border-0 bg-card shadow-sm ring-1 ring-border">
-                  <div className="flex items-center justify-between border-b border-border px-6 py-5">
-                    <p className="text-xs font-semibold tracking-[.12em] text-muted-foreground">02 <span className="ml-2 tracking-normal">Artículos recibidos</span></p>
-                    <Badge variant="secondary" className="rounded-full">{lines.length} {lines.length === 1 ? 'artículo' : 'artículos'}</Badge>
+                <Card className="rounded-3xl border-0 bg-white shadow-xs ring-1 ring-border/80">
+                  <div className="flex items-center justify-between border-b border-border/80 px-6 py-5 md:px-8">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5E6A64]">02 · Artículos recibidos</p>
+                    <Badge variant="secondary" className="rounded-full bg-[#F1F3EB] px-3 py-1 text-xs text-[#24483D]">
+                      {lines.length} {lines.length === 1 ? 'artículo' : 'artículos'}
+                    </Badge>
                   </div>
-                  <CardContent className="flex flex-col gap-4 p-6">
+                  <CardContent className="flex flex-col gap-4 p-6 md:p-8">
                     {lines.map((line, index) => (
                       <div key={line.id} className="donation-row">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-medium text-muted-foreground">ARTÍCULO {String(index + 1).padStart(2, '0')}</span>
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5E6A64]">Artículo {String(index + 1).padStart(2, '0')}</span>
                           {lines.length > 1 && (
                             <Button type="button" variant="ghost" size="icon-sm" aria-label="Quitar artículo" onClick={() => setLines((current) => current.filter((item) => item.id !== line.id))}>
-                              <Trash2 aria-hidden="true" />
+                              <Trash2 aria-hidden="true" className="size-4" />
                             </Button>
                           )}
                         </div>
-                        <div className="mt-3 grid gap-3 md:grid-cols-2">
+                        <div className="mt-4 grid gap-4 md:grid-cols-2">
                           <label>
                             <span className="field-label">Nombre del artículo</span>
-                            <Input required value={line.name} onChange={(event) => changeLine(line.id, 'name', event.target.value)} placeholder="Ej. Cuaderno cuadriculado" className="mt-2 h-10 rounded-xl" />
+                            <Input required value={line.name} onChange={(event) => changeLine(line.id, 'name', event.target.value)} placeholder="Ej. Cuaderno cuadriculado" className="mt-2 h-10 rounded-xl bg-white" />
                           </label>
                           <label>
                             <span className="field-label">Categoría</span>
-                            <select className="field-select mt-2" value={line.category} onChange={(event) => changeLine(line.id, 'category', event.target.value)}>
+                            <select className="field-select mt-2 bg-white" value={line.category} onChange={(event) => changeLine(line.id, 'category', event.target.value)}>
                               {categories.map((category) => (
                                 <option key={category}>{category}</option>
                               ))}
@@ -435,11 +459,11 @@ export function InventoryApp() {
                           </label>
                           <label>
                             <span className="field-label">Cantidad</span>
-                            <Input required type="number" min="1" step="1" value={line.quantity} onChange={(event) => changeLine(line.id, 'quantity', Number(event.target.value))} className="mt-2 h-10 rounded-xl" />
+                            <Input required type="number" min="1" step="1" value={line.quantity} onChange={(event) => changeLine(line.id, 'quantity', Number(event.target.value))} className="mt-2 h-10 rounded-xl bg-white" />
                           </label>
                           <label>
                             <span className="field-label">Unidad de medida</span>
-                            <select className="field-select mt-2" value={line.unit} onChange={(event) => changeLine(line.id, 'unit', event.target.value)}>
+                            <select className="field-select mt-2 bg-white" value={line.unit} onChange={(event) => changeLine(line.id, 'unit', event.target.value)}>
                               {['unidades', 'kits', 'cajas', 'mercados', 'paquetes', 'pares'].map((unit) => (
                                 <option key={unit}>{unit}</option>
                               ))}
@@ -448,57 +472,57 @@ export function InventoryApp() {
                         </div>
                       </div>
                     ))}
-                    <Button type="button" variant="outline" onClick={addLine} className="mt-1 h-10 w-fit rounded-xl">
+                    <Button type="button" variant="outline" onClick={addLine} className="mt-1 h-10 w-fit rounded-xl border-border bg-[#FAF9F5] hover:bg-white">
                       <Plus data-icon="inline-start" />Agregar otro artículo
                     </Button>
                   </CardContent>
                 </Card>
               </div>
 
-              <aside className="xl:sticky xl:top-6">
-                <Card className="rounded-2xl border-0 bg-card shadow-sm ring-1 ring-border">
+              <aside className="xl:sticky xl:top-24">
+                <Card className="rounded-3xl border-0 bg-white shadow-xs ring-1 ring-border/80">
                   <CardContent className="p-6">
-                    <div className="flex items-center gap-3">
-                      <span className="summary-icon"><TrendingUp aria-hidden="true" /></span>
+                    <div className="flex items-center gap-3.5">
+                      <span className="summary-icon"><TrendingUp aria-hidden="true" className="size-4" /></span>
                       <div>
-                        <h3 className="text-sm font-semibold">Así crecerá el inventario</h3>
-                        <p className="mt-1 text-xs text-muted-foreground">Vista previa en tiempo real</p>
+                        <h3 className="text-sm font-semibold text-[#1C2622]">Así crecerá el inventario</h3>
+                        <p className="mt-0.5 text-xs text-[#5E6A64]">Vista previa en tiempo real</p>
                       </div>
                     </div>
                     <div className="mt-6 flex flex-col gap-4">
                       {categories.filter((category) => projected[category]).map((category) => {
                         const current = categorySummary.find((item) => item.category === category)?.quantity || 0
                         return (
-                          <div key={category} className="flex items-start justify-between gap-3 border-b border-border pb-3">
+                          <div key={category} className="flex items-start justify-between gap-3 border-b border-border/70 pb-3.5">
                             <div>
-                              <p className="text-xs font-medium">{category}</p>
-                              <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                              <p className="text-xs font-medium text-[#1C2622]">{category}</p>
+                              <p className="mt-1 flex items-center gap-1.5 text-xs text-[#5E6A64]">
                                 <span>{formatNumber(current)}</span>
                                 <ArrowRight aria-hidden="true" className="size-3" />
                                 <span>{formatNumber(current + projected[category])}</span>
                                 <span>unidades</span>
                               </p>
                             </div>
-                            <span className="rounded-full bg-[#E9F1E9] px-2.5 py-1 text-xs font-semibold text-primary">+{formatNumber(projected[category])}</span>
+                            <span className="rounded-full bg-[#E9F1E9] px-2.5 py-1 text-xs font-semibold text-[#24483D]">+{formatNumber(projected[category])}</span>
                           </div>
                         )
                       })}
                       {!Object.keys(projected).length && (
-                        <p className="py-3 text-xs text-muted-foreground">Agrega artículos para ver el cambio estimado.</p>
+                        <p className="py-3 text-xs leading-5 text-[#5E6A64]">Agrega artículos para ver el cambio estimado en cada categoría.</p>
                       )}
                     </div>
-                    <div className="mt-5 rounded-xl bg-[#F5F4EF] p-4">
-                      <p className="text-xs text-muted-foreground">Total a recibir</p>
-                      <p className="mt-1 text-2xl font-semibold tracking-tight">
+                    <div className="mt-5 rounded-2xl bg-[#F6F5F0] p-4">
+                      <p className="text-xs text-[#5E6A64]">Total a recibir</p>
+                      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#1C2622]">
                         {formatNumber(Object.values(projected).reduce((sum, amount) => sum + amount, 0))}{' '}
-                        <span className="text-sm font-normal text-muted-foreground">artículos</span>
+                        <span className="text-sm font-normal text-[#5E6A64]">artículos</span>
                       </p>
                     </div>
                     <Button type="submit" disabled={submitting} className="action-primary mt-5 h-12 w-full">
                       <HeartHandshake data-icon="inline-start" />
                       {submitting ? 'Calculando huella SHA-256...' : 'Generar recibo con huella'}
                     </Button>
-                    <p className="mt-3 text-center text-[11px] leading-5 text-muted-foreground">
+                    <p className="mt-3 text-center text-[11px] leading-5 text-[#5E6A64]">
                       Calcula una huella SHA-256 canónica del recibo y genera un QR con enlace a /verificar.
                     </p>
                   </CardContent>
@@ -507,113 +531,113 @@ export function InventoryApp() {
             </form>
           </TabsContent>
 
-          <TabsContent value="receipt" className="flex flex-col gap-6">
+          <TabsContent value="receipt" className="flex flex-col gap-7">
             {!receipt ? (
               <div className="receipt-empty">
-                <span className="receipt-empty-icon"><Printer aria-hidden="true" /></span>
-                <h2 className="mt-5 text-lg font-semibold">Tu comprobante aparecerá aquí</h2>
-                <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+                <span className="receipt-empty-icon"><Printer aria-hidden="true" className="size-6" /></span>
+                <h2 className="mt-5 text-lg font-semibold text-[#1C2622]">Tu comprobante aparecerá aquí</h2>
+                <p className="mt-2 max-w-md text-sm leading-6 text-[#5E6A64]">
                   Registra una donación para crear un recibo con el detalle de los artículos, huella SHA-256 y código QR.
                 </p>
-                <Button className="action-primary mt-5" onClick={() => setActiveTab('donation')}>
+                <Button className="action-primary mt-6" onClick={() => setActiveTab('donation')}>
                   <Plus data-icon="inline-start" />Registrar una donación
                 </Button>
               </div>
             ) : (
               <div className="receipt-layout">
-                <Card className="receipt-paper rounded-2xl border-0 shadow-sm ring-1 ring-border">
-                  <CardContent className="p-6 md:p-9">
+                <Card className="receipt-paper rounded-3xl border-0 shadow-xs ring-1 ring-border/80">
+                  <CardContent className="p-6 md:p-10">
                     <div className="flex flex-col justify-between gap-5 border-b border-dashed border-border pb-6 sm:flex-row">
-                      <div className="flex items-center gap-3">
-                        <span className="brand-mark"><Leaf aria-hidden="true" /></span>
+                      <div className="flex items-center gap-3.5">
+                        <span className="brand-mark"><Leaf aria-hidden="true" className="size-4" /></span>
                         <div>
-                          <p className="font-semibold">Semillas de Amor</p>
-                          <p className="mt-1 text-xs text-muted-foreground">Recibo de donación en especie</p>
+                          <p className="font-semibold text-[#1C2622]">Semillas de Amor</p>
+                          <p className="mt-1 text-xs text-[#5E6A64]">Recibo de donación en especie</p>
                         </div>
                       </div>
                       <div className="sm:text-right">
-                        <Badge variant="secondary" className="rounded-full bg-[#F6F0DE] text-[#795C21]">HUELLA SHA-256</Badge>
-                        <p className="mt-2 font-mono text-xs text-muted-foreground">{receipt.code}</p>
+                        <Badge variant="secondary" className="rounded-full bg-[#F6F0DE] px-3 py-1 text-[11px] font-semibold text-[#795C21]">Huella SHA-256</Badge>
+                        <p className="mt-2 font-mono text-xs text-[#5E6A64]">{receipt.code}</p>
                       </div>
                     </div>
 
                     <div className="grid gap-4 border-b border-dashed border-border py-6 sm:grid-cols-2">
                       <div>
-                        <p className="text-xs text-muted-foreground">Donante</p>
-                        <p className="mt-1 text-sm font-medium">{receipt.donor}</p>
+                        <p className="text-xs text-[#5E6A64]">Donante</p>
+                        <p className="mt-1 text-sm font-medium text-[#1C2622]">{receipt.donor}</p>
                       </div>
                       <div className="sm:text-right">
-                        <p className="text-xs text-muted-foreground">Fecha de recepción</p>
-                        <p className="mt-1 text-sm font-medium">{receipt.date}</p>
+                        <p className="text-xs text-[#5E6A64]">Fecha de recepción</p>
+                        <p className="mt-1 text-sm font-medium text-[#1C2622]">{receipt.date}</p>
                       </div>
                     </div>
 
                     <div className="py-6">
-                      <h2 className="text-lg font-semibold">Detalle de los artículos</h2>
+                      <h2 className="text-lg font-semibold tracking-tight text-[#1C2622]">Detalle de los artículos</h2>
                       <div className="mt-4 flex flex-col">
                         {receipt.lines.map((line, index) => (
-                          <div key={`${line.id}-${index}`} className="flex items-center justify-between border-b border-border py-3 text-sm">
+                          <div key={`${line.id}-${index}`} className="flex items-center justify-between border-b border-border/70 py-3.5 text-sm">
                             <div>
-                              <p className="font-medium">{line.name}</p>
-                              <p className="mt-1 text-xs text-muted-foreground">{line.category}</p>
+                              <p className="font-medium text-[#1C2622]">{line.name}</p>
+                              <p className="mt-1 text-xs text-[#5E6A64]">{line.category}</p>
                             </div>
-                            <span className="font-semibold">
-                              {formatNumber(line.quantity)} <span className="font-normal text-muted-foreground">{line.unit}</span>
+                            <span className="font-semibold text-[#1C2622]">
+                              {formatNumber(line.quantity)} <span className="font-normal text-[#5E6A64]">{line.unit}</span>
                             </span>
                           </div>
                         ))}
                       </div>
-                      <div className="mt-4 flex items-center justify-between rounded-xl bg-[#F5F4EF] p-4">
-                        <span className="text-sm font-medium">Total recibido</span>
-                        <span className="text-lg font-semibold">
+                      <div className="mt-5 flex items-center justify-between rounded-2xl bg-[#F6F5F0] p-4">
+                        <span className="text-sm font-medium text-[#5E6A64]">Total recibido</span>
+                        <span className="text-lg font-semibold text-[#1C2622]">
                           {formatNumber(receipt.lines.reduce((sum, line) => sum + line.quantity, 0))} artículos
                         </span>
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-dashed border-border p-4">
-                      <p className="text-xs text-muted-foreground">HUELLA SHA-256 CANÓNICA</p>
-                      <div className="mt-2 flex items-center gap-2">
-                        <code className="min-w-0 flex-1 truncate font-mono text-xs">{receipt.hash}</code>
-                        <Button variant="outline" size="sm" onClick={copyHash} aria-label="Copiar hash SHA-256">
+                    <div className="rounded-2xl border border-dashed border-border bg-[#FAF9F5] p-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5E6A64]">Huella SHA-256 canónica</p>
+                      <div className="mt-2.5 flex items-center gap-2.5">
+                        <code className="min-w-0 flex-1 truncate font-mono text-xs text-[#1C2622]">{receipt.hash}</code>
+                        <Button variant="outline" size="sm" onClick={copyHash} aria-label="Copiar hash SHA-256" className="no-print shrink-0 rounded-xl bg-white">
                           {copied ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
                           {copied ? 'Copiado' : 'Copiar'}
                         </Button>
                       </div>
                     </div>
 
-                    <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#F1F3EB] p-4">
-                      <ShieldCheck aria-hidden="true" className="text-primary" />
-                      <p className="text-xs leading-5 text-muted-foreground">
-                        El código QR enlaza a <span className="break-all font-mono">{receipt.verifyUrl}</span> para consultar y contrastar la huella.
+                    <div className="mt-5 flex items-start gap-3 rounded-2xl bg-[#F1F3EB] p-4">
+                      <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#24483D]" />
+                      <p className="text-xs leading-5 text-[#5E6A64]">
+                        El código QR enlaza a <span className="break-all font-mono text-[#1C2622]">{receipt.verifyUrl}</span> para consultar y contrastar la huella.
                       </p>
                     </div>
 
-                    <Button variant="outline" className="mt-5 rounded-xl" onClick={() => window.print()}>
+                    <Button variant="outline" className="no-print mt-6 rounded-xl bg-white" onClick={() => window.print()}>
                       <Printer data-icon="inline-start" />Imprimir comprobante
                     </Button>
                   </CardContent>
                 </Card>
 
                 <aside className="flex flex-col gap-4">
-                  <Card className="rounded-2xl border-0 bg-card shadow-sm ring-1 ring-border">
+                  <Card className="rounded-3xl border-0 bg-white shadow-xs ring-1 ring-border/80">
                     <CardContent className="flex flex-col items-center p-6 text-center">
                       <div className="flex w-full items-center justify-between">
-                        <span className="text-xs font-semibold tracking-[.11em] text-muted-foreground">VERIFICACIÓN QR</span>
-                        <Badge variant="secondary" className="rounded-full">SHA-256</Badge>
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5E6A64]">Verificación QR</span>
+                        <Badge variant="secondary" className="rounded-full bg-[#F1F3EB] text-[#24483D]">SHA-256</Badge>
                       </div>
                       <div className="qr-frame mt-6">
                         <QRCodeSVG value={receipt.verifyUrl} size={180} level="H" includeMargin />
                       </div>
-                      <p className="mt-5 text-sm font-semibold">Escanea para verificar</p>
-                      <p className="mt-2 font-mono text-xs leading-5 text-muted-foreground">
+                      <p className="mt-5 text-sm font-semibold text-[#1C2622]">Escanea para verificar</p>
+                      <p className="mt-2 font-mono text-xs leading-5 text-[#5E6A64]">
                         {receipt.code} · {resumirHuellaHex(receipt.hash)}
                       </p>
-                      <div className="mt-5 w-full rounded-xl bg-[#F5F4EF] px-4 py-3 text-left">
-                        <p className="flex items-center gap-2 text-xs font-medium">
-                          <BadgeCheck aria-hidden="true" className="text-primary" />Huella lista para Soroban Testnet
+                      <div className="mt-5 w-full rounded-2xl bg-[#F6F5F0] px-4 py-3.5 text-left">
+                        <p className="flex items-center gap-2 text-xs font-medium text-[#1C2622]">
+                          <BadgeCheck aria-hidden="true" className="size-4 text-[#24483D]" />Huella lista para Soroban Testnet
                         </p>
-                        <p className="mt-1 pl-6 text-[11px] text-muted-foreground">
+                        <p className="mt-1 pl-6 text-[11px] text-[#5E6A64]">
                           Categoría principal: {receipt.category}
                         </p>
                       </div>
@@ -629,7 +653,7 @@ export function InventoryApp() {
           </TabsContent>
         </Tabs>
 
-        <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row">
+        <footer className="mt-14 flex flex-col justify-between gap-2 border-t border-border/80 pt-6 text-xs text-[#5E6A64] sm:flex-row">
           <span>Semillas de Amor · Gestión de donaciones</span>
           <span>Un inventario claro, una ayuda que llega más lejos.</span>
         </footer>
@@ -640,18 +664,17 @@ export function InventoryApp() {
 
 function MetricCard({ label, value, detail, icon: Icon, tone }: { label: string; value: string; detail: string; icon: typeof Boxes; tone: string }) {
   return (
-    <Card className="rounded-2xl border-0 bg-card shadow-sm ring-1 ring-border">
-      <CardContent className="p-5">
-        <div className="flex items-start justify-between">
+    <Card className="rounded-3xl border-0 bg-white shadow-xs ring-1 ring-border/80 transition-shadow hover:shadow-sm">
+      <CardContent className="p-6">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-muted-foreground">{label}</p>
-            <p className="mt-3 text-[30px] font-semibold tracking-[-.04em]">{value}</p>
+            <p className="text-xs font-medium text-[#5E6A64]">{label}</p>
+            <p className="mt-3.5 text-[32px] font-semibold leading-none tracking-[-0.04em] text-[#1C2622]">{value}</p>
           </div>
-          <span className={`metric-icon ${tone}`}><Icon aria-hidden="true" /></span>
+          <span className={`metric-icon ${tone}`}><Icon aria-hidden="true" className="size-4" /></span>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">{detail}</p>
+        <p className="mt-3 text-xs text-[#5E6A64]">{detail}</p>
       </CardContent>
     </Card>
   )
 }
-
