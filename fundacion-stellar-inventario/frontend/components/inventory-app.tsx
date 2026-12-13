@@ -585,7 +585,7 @@ export function InventoryApp() {
                     <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#F1F3EB] p-4">
                       <ShieldCheck aria-hidden="true" className="text-primary" />
                       <p className="text-xs leading-5 text-muted-foreground">
-                        El código QR enlaza a <span className="font-mono">{receipt.verifyUrl}</span> para consultar y contrastar la huella.
+                        El código QR enlaza a <span className="break-all font-mono">{receipt.verifyUrl}</span> para consultar y contrastar la huella.
                       </p>
                     </div>
 
@@ -654,3 +654,4 @@ function MetricCard({ label, value, detail, icon: Icon, tone }: { label: string;
     </Card>
   )
 }
+
