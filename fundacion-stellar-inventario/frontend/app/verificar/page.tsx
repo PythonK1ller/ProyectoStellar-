@@ -74,7 +74,7 @@ function ContenidoVerificacion() {
     <main className="mx-auto max-w-2xl px-4 py-10">
       <div className="mb-6">
         <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-          Verificación Pública · Fundación Abrazo
+          Verificación Pública · Semillas de Amor
         </span>
         <h1 className="mt-3 text-2xl font-bold tracking-tight">
           Verificar integridad de recibo
