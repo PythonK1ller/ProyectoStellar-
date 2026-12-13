@@ -211,10 +211,10 @@ export function InventoryApp() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="site-header">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10">
-          <a href="#inicio" className="flex items-center gap-3" aria-label="Fundación Abrazo, inicio">
+          <a href="#inicio" className="flex items-center gap-3" aria-label="Semillas de Amor, inicio">
             <span className="brand-mark"><Leaf aria-hidden="true" /></span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-semibold tracking-tight">Fundación Abrazo</span>
+              <span className="block text-[15px] font-semibold tracking-tight">Semillas de Amor</span>
               <span className="mt-1 block text-[11px] tracking-[.13em] text-muted-foreground">GESTIÓN SOLIDARIA</span>
             </span>
           </a>
@@ -263,7 +263,7 @@ export function InventoryApp() {
                 <div className="flex flex-col gap-4 border-b border-border px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Existencias actuales</h2>
-                    <p className="mt-1 text-xs text-muted-foreground">Revisa y actualiza los artículos de la fundación.</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Revisa y actualiza los artículos de Semillas de Amor.</p>
                   </div>
                   <Button onClick={() => setActiveTab('donation')} className="action-primary">
                     <Plus data-icon="inline-start" />Registrar donación
@@ -527,7 +527,7 @@ export function InventoryApp() {
                       <div className="flex items-center gap-3">
                         <span className="brand-mark"><Leaf aria-hidden="true" /></span>
                         <div>
-                          <p className="font-semibold">Fundación Abrazo</p>
+                          <p className="font-semibold">Semillas de Amor</p>
                           <p className="mt-1 text-xs text-muted-foreground">Recibo de donación en especie</p>
                         </div>
                       </div>
@@ -630,7 +630,7 @@ export function InventoryApp() {
         </Tabs>
 
         <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row">
-          <span>Fundación Abrazo · Gestión de donaciones</span>
+          <span>Semillas de Amor · Gestión de donaciones</span>
           <span>Un inventario claro, una ayuda que llega más lejos.</span>
         </footer>
       </main>
