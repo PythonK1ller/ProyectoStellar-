@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Producto {
+  id          String             @id @default(cuid())
+  nombre      String             @unique
+  categoria   String             // "Utiles Escolares", "Mercados", "Kits de Aseo", "Juguetes"
+  unidad      String             // "unidades", "cajas", "kits", "kg"
+  stockActual Int                @default(0)
+  stockMinimo Int                @default(10)
+  updatedAt   DateTime           @updatedAt
+  items       ItemDonacion[]
+  salidas     SalidaInventario[]
+}
+
+model Donacion {
+  id              String         @id @default(cuid())
+  codigoRecibo    String         @unique
+  donanteNombre   String         @default("Anónimo")
+  huellaSha256    String
+  stellarTxHash   String?
+  verificadoChain Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  items           ItemDonacion[]
+}
+
+model ItemDonacion {
+  id         String   @id @default(cuid())
+  donacionId String
+  productoId String
+  cantidad   Int
+  donacion   Donacion @relation(fields: [donacionId], references: [id], onDelete: Cascade)
+  producto   Producto @relation(fields: [productoId], references: [id])
+}
+
+model SalidaInventario {
+  id           String   @id @default(cuid())
+  productoId   String
+  cantidad     Int
+  beneficiario String
+  fecha        DateTime @default(now())
+  producto     Producto @relation(fields: [productoId], references: [id])
+}
