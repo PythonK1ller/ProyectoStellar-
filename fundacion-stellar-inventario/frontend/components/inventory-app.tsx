@@ -244,10 +244,10 @@ export function InventoryApp() {
         </section>
 
         <Tabs value={activeTab} onValueChange={(value) => setActiveTab(String(value))} className="flex flex-col gap-8">
-          <TabsList variant="line" className="w-full justify-start gap-2 overflow-x-auto border-b border-border/80 pb-2.5">
-            <TabsTrigger value="inventory" className="tab-trigger"><Boxes aria-hidden="true" className="size-4" />Inventario actual</TabsTrigger>
-            <TabsTrigger value="donation" className="tab-trigger"><HeartHandshake aria-hidden="true" className="size-4" />Nueva donación</TabsTrigger>
-            <TabsTrigger value="receipt" className="tab-trigger"><BadgeCheck aria-hidden="true" className="size-4" />Comprobante y QR</TabsTrigger>
+          <TabsList variant="line" className="flex w-full justify-start gap-2.5 overflow-x-auto border-b border-border/80 pb-3">
+            <TabsTrigger value="inventory" data-active={activeTab === "inventory" ? "true" : "false"} className="tab-trigger shrink-0"><Boxes aria-hidden="true" className="size-4" />Inventario actual</TabsTrigger>
+            <TabsTrigger value="donation" data-active={activeTab === "donation" ? "true" : "false"} className="tab-trigger shrink-0"><HeartHandshake aria-hidden="true" className="size-4" />Nueva donación</TabsTrigger>
+            <TabsTrigger value="receipt" data-active={activeTab === "receipt" ? "true" : "false"} className="tab-trigger shrink-0"><BadgeCheck aria-hidden="true" className="size-4" />Comprobante y QR</TabsTrigger>
           </TabsList>
 
           <TabsContent value="inventory" className="flex flex-col gap-8">
@@ -678,3 +678,4 @@ function MetricCard({ label, value, detail, icon: Icon, tone }: { label: string;
     </Card>
   )
 }
+
